@@ -42,6 +42,13 @@ done list at the bottom with the date.
 
 ## Claude, waiting on a decision
 
+- [ ] Landing page redesign in the style of the inspiration video
+      (inspiration/, kept out of git): dark violet gradient hero with an
+      isometric illustration, two-tone headlines, line-art feature cards,
+      floating app screenshots, no "trusted by" logos. Decided 2026-12-03:
+      keep the violet colour. Waiting on: Jamil's go to start, and whether
+      to use real app screenshots or drawn mock-ups. Show a preview before
+      publishing.
 - [ ] Paddle is ON HOLD: Bryan chose to stay on PayPal for now (2026-12-02).
       The app side is built and live but switched off (2026-11-27): it turns
       on once PADDLE_CLIENT_TOKEN and PADDLE_WEBHOOK_SECRET are set (plus
