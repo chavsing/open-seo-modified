@@ -12,9 +12,19 @@
     <link rel="icon" type="image/png" href="/favicon-32x32.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="stylesheet" href="/styles.css" />
+    <!-- Marks that scripts run, so the entrance animations can start hidden.
+         Without scripts everything simply shows. -->
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
   </head>
-  <body>
-    <header class="site-header">
+  <body class="home">
+    <!-- Constellation grid: one page-wide mesh of points that springs away
+         from the pointer (harder the faster it moves). It sits above the
+         section backgrounds and below their content. Drawn by
+         constellation.js. -->
+    <canvas class="mesh-bg" aria-hidden="true" data-constellation></canvas>
+    <header class="site-header site-header--home on-dark" data-header>
       <div class="container header-inner">
         <a class="brand" href="/"
           ><img src="/logo.svg" alt="" width="28" height="28" />AGS
@@ -28,8 +38,10 @@
           <a href="#faq">FAQ</a>
         </nav>
         <div class="header-actions">
-          <a class="link-quiet" data-app-path="/sign-in" href="#">Sign in</a>
-          <a class="button button-primary" data-app-path="/sign-up" href="#"
+          <a class="button button-dark" data-app-path="/sign-in" href="#"
+            >Sign in</a
+          >
+          <a class="button button-light" data-app-path="/sign-up" href="#"
             >Get started</a
           >
         </div>
@@ -37,43 +49,85 @@
     </header>
 
     <main>
-      <section class="hero">
-        <div class="container narrow">
-          <h1>All your SEO tools in one place</h1>
-          <p class="lead">
-            Research keywords, check backlinks and rankings, audit your site,
-            see how AI search answers mention you, and get blog posts written
-            and sent to WordPress. One app, one bill.
-          </p>
-          <div class="hero-actions">
-            <a class="button button-primary" data-app-path="/sign-up" href="#"
-              >Create your account</a
-            >
-            <a class="button button-secondary" href="#pricing">See pricing</a>
+      <section class="hero" data-hero>
+        <div class="hero-bg" aria-hidden="true"></div>
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <div class="hero-chips hero-in" style="--d: 0">
+              <span class="chip">SEO + AI search</span>
+              <span class="chip"
+                ><i class="chip-dot" aria-hidden="true"></i>30-day money-back
+                guarantee</span
+              >
+            </div>
+            <h1 class="hero-title" data-type>
+              <span class="t-line t-dim">All your SEO tools</span>
+              <span class="t-line t-bright">in one place</span>
+            </h1>
+            <p class="hero-sub hero-in" style="--d: 1">
+              Research keywords, check backlinks and rankings, audit your site,
+              see how AI search answers mention you, and get blog posts written
+              and sent to WordPress. One app, one bill.
+            </p>
+            <div class="hero-actions hero-in" style="--d: 2">
+              <a class="split-button" data-app-path="/sign-up" href="#"
+                ><span class="split-label">Create your account</span
+                ><span class="split-arrow" aria-hidden="true"
+                  ><svg viewBox="0 0 16 16" width="16" height="16">
+                    <path
+                      d="M3 8h10M9 4l4 4-4 4"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.6"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    /></svg></span
+              ></a>
+              <a class="button button-ghost" href="#pricing">See pricing</a>
+            </div>
+            <p class="hero-fine hero-in" style="--d: 3">
+              Start free with $1 of credits. No card needed to try it.
+            </p>
           </div>
-          <p class="fine-print">
-            Start free with $1 of credits. No card needed to try it.
-            30-day money-back guarantee on every plan.
-          </p>
+          <div class="hero-visual"><svg class="hero-art" viewBox="0 -10 600 520" aria-hidden="true"><defs><linearGradient id="slabTop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e0c3ff" stop-opacity=".95"/><stop offset=".55" stop-color="#9d4edd" stop-opacity=".9"/><stop offset="1" stop-color="#5a189a" stop-opacity=".95"/></linearGradient><linearGradient id="slabSide" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c77dff"/><stop offset="1" stop-color="#3c096c"/></linearGradient><radialGradient id="slabGlow"><stop offset="0" stop-color="#c77dff" stop-opacity=".55"/><stop offset="1" stop-color="#7b2cbf" stop-opacity="0"/></radialGradient></defs><ellipse class="hero-glow" cx="300" cy="300" rx="290" ry="170" fill="url(#slabGlow)"/><line class="hero-gridline" x1="377.9" y1="65" x2="-81.1" y2="330"/><line class="hero-gridline" x1="222.1" y1="65" x2="681.1" y2="330"/><line class="hero-gridline" x1="429.9" y1="95" x2="-29.1" y2="360"/><line class="hero-gridline" x1="170.1" y1="95" x2="629.1" y2="360"/><line class="hero-gridline" x1="629.1" y1="210" x2="170.1" y2="475"/><line class="hero-gridline" x1="-29.1" y1="210" x2="429.9" y2="475"/><line class="hero-gridline" x1="681.1" y1="240" x2="222.1" y2="505"/><line class="hero-gridline" x1="-81.1" y1="240" x2="377.9" y2="505"/><polygon class="hero-ground" points="300,140 551.1,285 300,430 48.9,285"/><g class="hero-slab"><polygon class="slab-left" points="100.8,285 300,400 300,374 100.8,259"/><polygon class="slab-right" points="499.2,285 300,400 300,374 499.2,259"/><polygon class="slab-top" points="300,144 499.2,259 300,374 100.8,259"/><polygon class="slab-inner" points="300,172 450.7,259 300,346 149.3,259"/><circle class="slab-corner" cx="300" cy="144" r="2.2"/><circle class="slab-corner" cx="499.2" cy="259" r="2.2"/><circle class="slab-corner" cx="300" cy="374" r="2.2"/><circle class="slab-corner" cx="100.8" cy="259" r="2.2"/><polygon class="slab-chip" points="204.7,239 291.3,289 275.8,298 189.1,248"/><text class="iso-label" transform="matrix(0.866 0.5 -0.866 0.5 201.3 249)" font-size="10">SEO HEALTH</text></g><g class="hero-panel"><polygon class="panel-edge" points="317.3,50 499.2,155 369.3,230 187.4,125"/><polyline class="panel-trend" points="220.3,124 262.8,136.5 290.5,157.5 346.8,161 387.5,174.5 450.7,171"/><text class="iso-label" transform="matrix(0.866 0.5 -0.866 0.5 315.6 63)" font-size="10">RANK TRENDS</text><text class="iso-label faint" transform="matrix(0.866 0.5 -0.866 0.5 398.7 113)" font-size="8">AI VISIBILITY</text></g><line class="hero-beam" x1="317.3" y1="50" x2="317.3" y2="174"/><line class="hero-beam" x1="369.3" y1="230" x2="369.3" y2="354"/></svg></div>
+        </div>
+        <div class="container hero-strip hero-in" style="--d: 4">
+          <p class="strip-label">Works with</p>
+          <ul>
+            <li>WordPress</li>
+            <li>Google Search Console</li>
+            <li>Google Analytics</li>
+            <li>ChatGPT</li>
+            <li>Claude</li>
+          </ul>
         </div>
       </section>
 
-      <section id="blog" class="section section-alt">
+      <section id="blog" class="section band" data-reveal>
         <div class="container">
-          <h2>Blog posts that write and publish themselves</h2>
-          <p class="section-lead">
-            The Blog Generator finds what to write about, writes it for your
-            business, adds pictures and posts it to your WordPress site.
-          </p>
-          <div class="feature-grid">
-            <article class="card">
+          <div class="band-head">
+            <h2 class="split-title reveal-up">
+              <span>Blog posts that</span>
+              <span class="accent">write and publish themselves</span>
+            </h2>
+            <p class="band-sub reveal-up">
+              The Blog Generator finds what to write about, writes it for your
+              business, adds pictures and posts it to your WordPress site.
+            </p>
+          </div>
+          <div class="steps">
+            <article class="step reveal-up" style="--i: 0">
+              <span class="step-label">Step 01</span>
+              <svg class="iso" viewBox="0 -22.5 220 158" role="img" aria-label="Stacked layers"><g class="iso-shadow"><ellipse class="iso-floor" cx="110" cy="90" rx="79.7" ry="26.7"/></g><g class="iso-box "><polygon class="f-left" points="58,90 110,120 110,113 58,83"/><polygon class="f-right" points="162,90 110,120 110,113 162,83"/><polygon class="f-top" points="110,53 162,83 110,113 58,83"/></g><g class="iso-box "><polygon class="f-left" points="58,75 110,105 110,98 58,68"/><polygon class="f-right" points="162,75 110,105 110,98 162,68"/><polygon class="f-top" points="110,38 162,68 110,98 58,68"/></g><g class="iso-box "><polygon class="f-left" points="58,60 110,90 110,83 58,53"/><polygon class="f-right" points="162,60 110,90 110,83 162,53"/><polygon class="f-top" points="110,23 162,53 110,83 58,53"/></g><g class="iso-box "><polygon class="f-left" points="58,45 110,75 110,68 58,38"/><polygon class="f-right" points="162,45 110,75 110,68 162,38"/><polygon class="f-top" points="110,8 162,38 110,68 58,38"/></g><g class="iso-box is-top"><polygon class="f-left" points="58,30 110,60 110,53 58,23"/><polygon class="f-right" points="162,30 110,60 110,53 162,23"/><polygon class="f-top" points="110,-7 162,23 110,53 58,23"/></g><ellipse class="iso-accent-fill" cx="110" cy="23" rx="27.7" ry="9.3"/><circle class="iso-dot accent" cx="110" cy="15.8" r="1.1"/><circle class="iso-dot accent" cx="105.8" cy="18.2" r="1.1"/><circle class="iso-dot accent" cx="101.7" cy="20.6" r="1.1"/><circle class="iso-dot accent" cx="97.5" cy="23" r="1.1"/><circle class="iso-dot accent" cx="114.2" cy="18.2" r="1.1"/><circle class="iso-dot accent" cx="110" cy="20.6" r="1.1"/><circle class="iso-dot accent" cx="105.8" cy="23" r="1.1"/><circle class="iso-dot accent" cx="101.7" cy="25.4" r="1.1"/><circle class="iso-dot accent" cx="118.3" cy="20.6" r="1.1"/><circle class="iso-dot accent" cx="114.2" cy="23" r="1.1"/><circle class="iso-dot accent" cx="110" cy="25.4" r="1.1"/><circle class="iso-dot accent" cx="105.8" cy="27.8" r="1.1"/><circle class="iso-dot accent" cx="122.5" cy="23" r="1.1"/><circle class="iso-dot accent" cx="118.3" cy="25.4" r="1.1"/><circle class="iso-dot accent" cx="114.2" cy="27.8" r="1.1"/><circle class="iso-dot accent" cx="110" cy="30.2" r="1.1"/><circle class="iso-dot accent" cx="116.9" cy="112.5" r="1.2"/><circle class="iso-dot accent" cx="123.9" cy="93.5" r="1.2"/><circle class="iso-dot accent" cx="130.8" cy="74.5" r="1.2"/><circle class="iso-dot accent" cx="137.7" cy="55.5" r="1.2"/></svg>
               <h3>Topics from your competitors</h3>
               <p>
                 Finds the keywords your competitors rank on page one for that
                 your site doesn't cover yet, and researches each one.
               </p>
             </article>
-            <article class="card">
+            <article class="step reveal-up" style="--i: 1">
+              <span class="step-label">Step 02</span>
+              <svg class="iso" viewBox="-8 -54 220 158" role="img" aria-label="Linked blocks"><line class="iso-dash" x1="75.4" y1="-20" x2="75.4" y2="50"/><line class="iso-dash" x1="104.8" y1="-3" x2="104.8" y2="67"/><line class="iso-dash" x1="130.8" y1="-18" x2="130.8" y2="52"/><line class="iso-dash" x1="103.1" y1="36" x2="103.1" y2="80"/><line class="iso-dash" x1="129.1" y1="51" x2="129.1" y2="95"/><line class="iso-dash" x1="155" y1="36" x2="155" y2="80"/><line class="iso-dash" x1="49.4" y1="69" x2="49.4" y2="75"/><line class="iso-dash" x1="78.8" y1="86" x2="78.8" y2="92"/><line class="iso-dash" x1="104.8" y1="71" x2="104.8" y2="77"/><polygon class="iso-floor-shade" points="75.4,60 104.8,77 78.8,92 49.4,75"/><g class="iso-box "><polygon class="f-left" points="75.4,-20 104.8,-3 104.8,-13 75.4,-30"/><polygon class="f-right" points="130.8,-18 104.8,-3 104.8,-13 130.8,-28"/><polygon class="f-top" points="101.3,-45 130.8,-28 104.8,-13 75.4,-30"/></g><circle class="iso-dot" cx="102.2" cy="-35" r="1.1"/><circle class="iso-dot" cx="97.4" cy="-32.3" r="1.1"/><circle class="iso-dot" cx="92.7" cy="-29.5" r="1.1"/><circle class="iso-dot" cx="107.8" cy="-31.8" r="1.1"/><circle class="iso-dot" cx="103.1" cy="-29" r="1.1"/><circle class="iso-dot" cx="98.3" cy="-26.3" r="1.1"/><circle class="iso-dot" cx="113.5" cy="-28.5" r="1.1"/><circle class="iso-dot" cx="108.7" cy="-25.8" r="1.1"/><circle class="iso-dot" cx="103.9" cy="-23" r="1.1"/><g class="iso-box "><polygon class="f-left" points="103.1,36 129.1,51 129.1,41 103.1,26"/><polygon class="f-right" points="155,36 129.1,51 129.1,41 155,26"/><polygon class="f-top" points="129.1,11 155,26 129.1,41 103.1,26"/></g><circle class="iso-dot" cx="129.1" cy="20.5" r="1.1"/><circle class="iso-dot" cx="124.3" cy="23.3" r="1.1"/><circle class="iso-dot" cx="119.5" cy="26" r="1.1"/><circle class="iso-dot" cx="133.8" cy="23.3" r="1.1"/><circle class="iso-dot" cx="129.1" cy="26" r="1.1"/><circle class="iso-dot" cx="124.3" cy="28.8" r="1.1"/><circle class="iso-dot" cx="138.6" cy="26" r="1.1"/><circle class="iso-dot" cx="133.8" cy="28.8" r="1.1"/><circle class="iso-dot" cx="129.1" cy="31.5" r="1.1"/><g class="iso-box "><polygon class="f-left" points="49.4,69 78.8,86 78.8,76 49.4,59"/><polygon class="f-right" points="104.8,71 78.8,86 78.8,76 104.8,61"/><polygon class="f-top" points="75.4,44 104.8,61 78.8,76 49.4,59"/></g><circle class="iso-dot" cx="76.2" cy="54" r="1.1"/><circle class="iso-dot" cx="71.5" cy="56.8" r="1.1"/><circle class="iso-dot" cx="66.7" cy="59.5" r="1.1"/><circle class="iso-dot" cx="81.9" cy="57.3" r="1.1"/><circle class="iso-dot" cx="77.1" cy="60" r="1.1"/><circle class="iso-dot" cx="72.3" cy="62.8" r="1.1"/><circle class="iso-dot" cx="87.5" cy="60.5" r="1.1"/><circle class="iso-dot" cx="82.7" cy="63.3" r="1.1"/><circle class="iso-dot" cx="78" cy="66" r="1.1"/><polyline class="iso-link" points="109.1,-25.5 109.1,2.5 129.1,28 129.1,50"/><polyline class="iso-link" points="129.1,50 77.1,46"/><circle class="iso-dot accent" cx="109.1" cy="-25.5" r="2"/><circle class="iso-dot accent" cx="129.1" cy="28" r="2"/><circle class="iso-dot accent" cx="77.1" cy="46" r="2"/><ellipse class="iso-accent-fill" cx="77.1" cy="60" rx="15.6" ry="5.2"/></svg>
               <h3>Written for your business</h3>
               <p>
                 Uses what you tell it about your business, then checks every
@@ -81,14 +135,18 @@
                 10.
               </p>
             </article>
-            <article class="card">
+            <article class="step reveal-up" style="--i: 2">
+              <span class="step-label">Step 03</span>
+              <svg class="iso" viewBox="-0.5 -14 220 158" role="img" aria-label="Small blocks above a base"><g class="iso-box "><polygon class="f-left" points="54.6,90 110,122 110,88 54.6,56"/><polygon class="f-right" points="165.4,90 110,122 110,88 165.4,56"/><polygon class="f-top" points="110,24 165.4,56 110,88 54.6,56"/></g><ellipse class="iso-accent-fill" cx="110" cy="56" rx="26.0" ry="8.7"/><circle class="iso-dot accent" cx="110" cy="56" r="1.6"/><g class="iso-box "><polygon class="f-left" points="102.2,4.5 110,9 110,3 102.2,-1.5"/><polygon class="f-right" points="117.8,4.5 110,9 110,3 117.8,-1.5"/><polygon class="f-top" points="110,-6 117.8,-1.5 110,3 102.2,-1.5"/></g><g class="iso-box "><polygon class="f-left" points="76.2,19.5 84,24 84,18 76.2,13.5"/><polygon class="f-right" points="91.8,19.5 84,24 84,18 91.8,13.5"/><polygon class="f-top" points="84,9 91.8,13.5 84,18 76.2,13.5"/></g><g class="iso-box "><polygon class="f-left" points="102.2,15.5 110,20 110,14 102.2,9.5"/><polygon class="f-right" points="117.8,15.5 110,20 110,14 117.8,9.5"/><polygon class="f-top" points="110,5 117.8,9.5 110,14 102.2,9.5"/></g><g class="iso-box "><polygon class="f-left" points="128.2,11.5 136,16 136,10 128.2,5.5"/><polygon class="f-right" points="143.8,11.5 136,16 136,10 143.8,5.5"/><polygon class="f-top" points="136,1 143.8,5.5 136,10 128.2,5.5"/></g><g class="iso-box "><polygon class="f-left" points="89.2,23 97,27.5 97,21.5 89.2,17"/><polygon class="f-right" points="104.8,23 97,27.5 97,21.5 104.8,17"/><polygon class="f-top" points="97,12.5 104.8,17 97,21.5 89.2,17"/></g><g class="iso-box "><polygon class="f-left" points="76.2,30.5 84,35 84,29 76.2,24.5"/><polygon class="f-right" points="91.8,30.5 84,35 84,29 91.8,24.5"/><polygon class="f-top" points="84,20 91.8,24.5 84,29 76.2,24.5"/></g><g class="iso-box "><polygon class="f-left" points="102.2,26.5 110,31 110,25 102.2,20.5"/><polygon class="f-right" points="117.8,26.5 110,31 110,25 117.8,20.5"/><polygon class="f-top" points="110,16 117.8,20.5 110,25 102.2,20.5"/></g><g class="iso-box "><polygon class="f-left" points="128.2,34.5 136,39 136,33 128.2,28.5"/><polygon class="f-right" points="143.8,34.5 136,39 136,33 143.8,28.5"/><polygon class="f-top" points="136,24 143.8,28.5 136,33 128.2,28.5"/></g><g class="iso-box "><polygon class="f-left" points="102.2,49.5 110,54 110,48 102.2,43.5"/><polygon class="f-right" points="117.8,49.5 110,54 110,48 117.8,43.5"/><polygon class="f-top" points="110,39 117.8,43.5 110,48 102.2,43.5"/></g><line class="iso-dash faint" x1="54.6" y1="70" x2="54.6" y2="104"/><line class="iso-dash faint" x1="110" y1="102" x2="110" y2="136"/><line class="iso-dash faint" x1="165.4" y1="70" x2="165.4" y2="104"/></svg>
               <h3>Pictures included</h3>
               <p>
                 Creates a featured image and pictures for the article's
                 sections, each one easy to redo with a click.
               </p>
             </article>
-            <article class="card">
+            <article class="step reveal-up" style="--i: 3">
+              <span class="step-label">Step 04</span>
+              <svg class="iso" viewBox="-0.5 -6.5 220 158" role="img" aria-label="Platform with an orbit"><ellipse class="iso-orbit" cx="110" cy="72" rx="90.1" ry="30.2"/><g class="iso-box "><polygon class="f-left" points="54.6,94 110,126 110,116 54.6,84"/><polygon class="f-right" points="165.4,94 110,126 110,116 165.4,84"/><polygon class="f-top" points="110,52 165.4,84 110,116 54.6,84"/></g><circle class="iso-dot" cx="110" cy="73.3" r="1.1"/><circle class="iso-dot" cx="105.4" cy="76" r="1.1"/><circle class="iso-dot" cx="100.8" cy="78.7" r="1.1"/><circle class="iso-dot" cx="96.1" cy="81.3" r="1.1"/><circle class="iso-dot" cx="91.5" cy="84" r="1.1"/><circle class="iso-dot" cx="114.6" cy="76" r="1.1"/><circle class="iso-dot" cx="110" cy="78.7" r="1.1"/><circle class="iso-dot" cx="105.4" cy="81.3" r="1.1"/><circle class="iso-dot" cx="100.8" cy="84" r="1.1"/><circle class="iso-dot" cx="96.1" cy="86.7" r="1.1"/><circle class="iso-dot" cx="119.2" cy="78.7" r="1.1"/><circle class="iso-dot" cx="114.6" cy="81.3" r="1.1"/><circle class="iso-dot" cx="110" cy="84" r="1.1"/><circle class="iso-dot" cx="105.4" cy="86.7" r="1.1"/><circle class="iso-dot" cx="100.8" cy="89.3" r="1.1"/><circle class="iso-dot" cx="123.9" cy="81.3" r="1.1"/><circle class="iso-dot" cx="119.2" cy="84" r="1.1"/><circle class="iso-dot" cx="114.6" cy="86.7" r="1.1"/><circle class="iso-dot" cx="110" cy="89.3" r="1.1"/><circle class="iso-dot" cx="105.4" cy="92" r="1.1"/><circle class="iso-dot" cx="128.5" cy="84" r="1.1"/><circle class="iso-dot" cx="123.9" cy="86.7" r="1.1"/><circle class="iso-dot" cx="119.2" cy="89.3" r="1.1"/><circle class="iso-dot" cx="114.6" cy="92" r="1.1"/><circle class="iso-dot" cx="110" cy="94.7" r="1.1"/><g class="iso-box "><polygon class="f-left" points="85.8,64 110,78 110,71 85.8,57"/><polygon class="f-right" points="134.2,64 110,78 110,71 134.2,57"/><polygon class="f-top" points="110,43 134.2,57 110,71 85.8,57"/></g><circle class="iso-dot accent" cx="110" cy="52" r="1.1"/><circle class="iso-dot accent" cx="105.7" cy="54.5" r="1.1"/><circle class="iso-dot accent" cx="101.3" cy="57" r="1.1"/><circle class="iso-dot accent" cx="114.3" cy="54.5" r="1.1"/><circle class="iso-dot accent" cx="110" cy="57" r="1.1"/><circle class="iso-dot accent" cx="105.7" cy="59.5" r="1.1"/><circle class="iso-dot accent" cx="118.7" cy="57" r="1.1"/><circle class="iso-dot accent" cx="114.3" cy="59.5" r="1.1"/><circle class="iso-dot accent" cx="110" cy="62" r="1.1"/><g class="iso-box "><polygon class="f-left" points="96.1,32 110,40 110,35 96.1,27"/><polygon class="f-right" points="123.9,32 110,40 110,35 123.9,27"/><polygon class="f-top" points="110,19 123.9,27 110,35 96.1,27"/></g><circle class="iso-dot accent" cx="110" cy="25" r="1.1"/><circle class="iso-dot accent" cx="106.5" cy="27" r="1.1"/><circle class="iso-dot accent" cx="113.5" cy="27" r="1.1"/><circle class="iso-dot accent" cx="110" cy="29" r="1.1"/><circle class="iso-dot accent big" cx="65" cy="46" r="2.4"/><circle class="iso-dot accent big" cx="155" cy="98" r="2.4"/></svg>
               <h3>Posts to WordPress</h3>
               <p>
                 Sends articles as drafts or live posts with their category and
@@ -96,63 +154,136 @@
               </p>
             </article>
           </div>
+          <a class="text-link reveal-up" data-app-path="/sign-up" href="#"
+            >Try the Blog Generator
+            <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+              <path
+                d="M3 8h10M9 4l4 4-4 4"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              /></svg
+          ></a>
         </div>
       </section>
 
-      <section id="features" class="section">
+      <section id="product" class="section band band-soft" data-reveal>
         <div class="container">
-          <h2>What you get</h2>
-          <div class="feature-grid">
-            <article class="card">
+          <div class="band-head">
+            <h2 class="split-title reveal-up">
+              <span>Keywords, AI mentions and posts</span>
+              <span class="accent">in one app</span>
+            </h2>
+            <p class="band-sub reveal-up">
+              Real screens from AGS MASTER. See what a site ranks for, whether AI
+              answers mention it, and every post before it goes live.
+            </p>
+          </div>
+          <div class="showcase">
+            <figure class="window w-main reveal-up" style="--i: 0">
+              <figcaption class="window-bar">
+                <span class="window-title">Blog Generator</span>
+                <span class="window-dots" aria-hidden="true"
+                  ><i></i><i></i><i></i
+                ></span>
+              </figcaption>
+              <picture><source srcset="/shots/blog-dark.webp" media="(prefers-color-scheme: dark)" /><img src="/shots/blog.webp" alt="A blog post written by the AGS MASTER Blog Generator, with its featured image and an AI review score of 8 out of 10" loading="lazy" decoding="async" /></picture>
+            </figure>
+            <figure class="window w-second reveal-up" style="--i: 1">
+              <figcaption class="window-bar">
+                <span class="window-title">AI visibility</span>
+                <span class="window-dots" aria-hidden="true"
+                  ><i></i><i></i><i></i
+                ></span>
+              </figcaption>
+              <picture><source srcset="/shots/ai-dark.webp" media="(prefers-color-scheme: dark)" /><img src="/shots/ai.webp" alt="AI visibility tracking in AGS MASTER: the brand is mentioned in 42% of AI answers" loading="lazy" decoding="async" /></picture>
+            </figure>
+            <figure class="window w-side reveal-up" style="--i: 2">
+              <figcaption class="window-bar">
+                <span class="window-title">Domain overview</span>
+                <span class="window-dots" aria-hidden="true"
+                  ><i></i><i></i><i></i
+                ></span>
+              </figcaption>
+              <picture><source srcset="/shots/domain-dark.webp" media="(prefers-color-scheme: dark)" /><img src="/shots/domain.webp" alt="Domain overview in AGS MASTER: organic traffic, keyword count and top keywords" loading="lazy" decoding="async" /></picture>
+            </figure>
+          </div>
+          <p class="fine-print showcase-note reveal-up" style="--i: 3">
+            Sample data for kingarthurbaking.com, a public website chosen to
+            show the app with real numbers. It is not an AGS MASTER customer.
+          </p>
+        </div>
+      </section>
+
+      <section id="features" class="section band" data-reveal>
+        <div class="container">
+          <div class="band-head">
+            <h2 class="split-title reveal-up">
+              <span>Everything an SEO suite does,</span>
+              <span class="accent">for one price</span>
+            </h2>
+          </div>
+          <div class="feature-lines">
+            <article class="reveal-up" style="--i: 0">
+              <span class="step-label">01</span>
               <h3>Keyword research</h3>
               <p>
                 Search volume, difficulty and related keywords for any market,
                 with local results when you need them.
               </p>
             </article>
-            <article class="card">
+            <article class="reveal-up" style="--i: 1">
+              <span class="step-label">02</span>
               <h3>Competitor analysis</h3>
               <p>
                 See which keywords and pages bring traffic to any domain, and
                 where you can catch up.
               </p>
             </article>
-            <article class="card">
+            <article class="reveal-up" style="--i: 2">
+              <span class="step-label">03</span>
               <h3>Backlinks</h3>
               <p>
                 Check who links to you and to your competitors, and spot
                 spammy links.
               </p>
             </article>
-            <article class="card">
+            <article class="reveal-up" style="--i: 3">
+              <span class="step-label">04</span>
               <h3>Rank tracking</h3>
               <p>
                 Check where you rank on Google for the keywords that matter to
                 your business.
               </p>
             </article>
-            <article class="card">
+            <article class="reveal-up" style="--i: 4">
+              <span class="step-label">05</span>
               <h3>Site audits</h3>
               <p>
                 Crawl your site to find broken pages, slow pages and the
                 technical issues that hold rankings back.
               </p>
             </article>
-            <article class="card">
+            <article class="reveal-up" style="--i: 5">
+              <span class="step-label">06</span>
               <h3>AI search visibility</h3>
               <p>
                 Track how ChatGPT and other AI answers talk about your brand,
                 and which sites they cite.
               </p>
             </article>
-            <article class="card">
+            <article class="reveal-up" style="--i: 6">
+              <span class="step-label">07</span>
               <h3>Google integrations</h3>
               <p>
                 Connect Search Console and Analytics to see real clicks and
                 traffic next to your research.
               </p>
             </article>
-            <article class="card">
+            <article class="reveal-up" style="--i: 7">
+              <span class="step-label">08</span>
               <h3>Works with AI agents</h3>
               <p>
                 Use your SEO data from Claude, Cursor and ChatGPT through the
@@ -163,15 +294,18 @@
         </div>
       </section>
 
-      <section id="compare" class="section section-alt">
+      <section id="compare" class="section band band-soft" data-reveal>
         <div class="container">
-          <h2>How it compares</h2>
-          <p class="section-lead">
-            The big SEO suites charge for SEO data and AI search tracking
+          <div class="band-head">
+            <h2 class="split-title reveal-up">
+              <span>How it compares</span>
+              <span class="accent">to the big SEO suites</span>
+            </h2>
+            <p class="band-sub reveal-up">The big SEO suites charge for SEO data and AI search tracking
             separately. AGS MASTER puts both in one plan, with the Blog
-            Generator on top.
-          </p>
-          <div class="table-wrap">
+            Generator on top.</p>
+          </div>
+          <div class="table-wrap reveal-up" style="--i: 2">
             <table class="compare">
               <thead>
                 <tr>
@@ -228,10 +362,15 @@
         </div>
       </section>
 
-      <section id="fit" class="section">
+      <section id="fit" class="section band" data-reveal>
         <div class="container">
-          <h2>Is AGS MASTER right for you?</h2>
-          <div class="fit-grid">
+          <div class="band-head">
+            <h2 class="split-title reveal-up">
+              <span>Is AGS MASTER</span>
+              <span class="accent">right for you?</span>
+            </h2>
+          </div>
+          <div class="fit-grid reveal-up" style="--i: 1">
             <article class="card fit fit-yes">
               <h3>This is for you if</h3>
               <ul>
@@ -283,13 +422,16 @@
         </div>
       </section>
 
-      <section id="pricing" class="section section-alt">
+      <section id="pricing" class="section band band-soft" data-reveal>
         <div class="container">
-          <h2>Pricing</h2>
-          <p class="section-lead">
-            Every plan includes every feature. The difference is how you pay.
-          </p>
-          <div class="pricing-grid">
+          <div class="band-head">
+            <h2 class="split-title reveal-up">
+              <span>Simple pricing,</span>
+              <span class="accent">every feature included</span>
+            </h2>
+            <p class="band-sub reveal-up">Every plan includes every feature. The difference is how you pay.</p>
+          </div>
+          <div class="pricing-grid reveal-up" style="--i: 2">
             <article class="card plan">
               <div class="plan-head">
                 <h3>Pro Plan</h3>
@@ -352,9 +494,13 @@
         </div>
       </section>
 
-      <section class="section">
+      <section class="section band" data-reveal>
         <div class="container narrow">
-          <h2>How credits work</h2>
+          <div class="band-head">
+            <h2 class="split-title reveal-up">
+              <span>How credits work</span>
+            </h2>
+          </div>
           <p>
             SEO data costs money to fetch, so each search or check uses a small
             amount of credits based on the data it pulls. Pro adds $50 of
@@ -366,9 +512,14 @@
         </div>
       </section>
 
-      <section id="faq" class="section section-alt">
+      <section id="faq" class="section band band-soft" data-reveal>
         <div class="container narrow">
-          <h2>Questions</h2>
+          <div class="band-head">
+            <h2 class="split-title reveal-up">
+              <span>Questions</span>
+              <span class="accent">and answers</span>
+            </h2>
+          </div>
           <details>
             <summary>Is Lifetime really a single payment?</summary>
             <p>
@@ -436,29 +587,90 @@
         </div>
       </section>
 
-      <section class="section cta">
-        <div class="container narrow center">
-          <h2>Ready to start?</h2>
-          <a class="button button-primary" data-app-path="/sign-up" href="#"
-            >Create your account</a
-          >
+      <section class="cta" data-reveal>
+        <div class="cta-bg" aria-hidden="true"></div>
+        <div class="container cta-inner">
+          <h2 class="split-title reveal-up">
+            <span class="t-dim">Ready to start?</span>
+            <span>Your first $1 of credits is on us.</span>
+          </h2>
+          <div class="hero-actions reveal-up" style="--i: 1">
+            <a class="split-button" data-app-path="/sign-up" href="#"
+              ><span class="split-label">Create your account</span
+              ><span class="split-arrow" aria-hidden="true"
+                ><svg viewBox="0 0 16 16" width="16" height="16">
+                  <path
+                    d="M3 8h10M9 4l4 4-4 4"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  /></svg></span
+            ></a>
+          </div>
         </div>
       </section>
     </main>
 
-    <footer class="site-footer">
-      <div class="container footer-inner">
-        <p>&copy; <span data-year></span> AGS MASTER</p>
-        <nav aria-label="Footer">
-          <!-- SUPPORT: replace with the client's support address. -->
-          <a href="mailto:bryansumait.contact@gmail.com">Contact</a>
-          <a href="/terms">Terms</a>
-          <a href="/privacy">Privacy</a>
-          <a href="/refunds">Refunds</a>
+    <!-- Beam wordmark footer, adapted from Kedhar's "Beam Wordmark Footer"
+         (21st.dev/@kedhareswer): a slow diagonal beam of light that leans
+         toward the pointer and runs through a giant cropped wordmark.
+         Styles: .bwf in styles.css. Motion: site.js. -->
+    <footer class="bwf" data-bwf data-in="true">
+      <div class="bwf-rule" aria-hidden="true"></div>
+      <div class="bwf-sky" aria-hidden="true">
+        <div class="bwf-wash"></div>
+        <div class="bwf-bands"></div>
+        <div class="bwf-beam"></div>
+        <div class="bwf-glow"></div>
+        <div class="bwf-grain"></div>
+      </div>
+
+      <div class="bwf-inner">
+        <div class="bwf-col">
+          <p class="bwf-label">&copy; <span data-year></span> AGS MASTER</p>
+          <div class="bwf-credits">
+            <p class="bwf-fade">All your SEO tools in one place.</p>
+            <p class="bwf-fade">
+              Questions?
+              <!-- SUPPORT: replace with the client's support address. -->
+              <a href="mailto:bryansumait.contact@gmail.com"
+                >bryansumait.contact@gmail.com</a
+              >
+            </p>
+          </div>
+        </div>
+        <nav class="bwf-col" aria-label="Product">
+          <p class="bwf-label">Product</p>
+          <ul class="bwf-links">
+            <li class="bwf-fade"><a class="bwf-link" href="#blog"><span class="bwf-link-t">Blog Generator</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5l7-7M4 2.5h5.5V8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" /></svg></a></li>
+            <li class="bwf-fade"><a class="bwf-link" href="#features"><span class="bwf-link-t">Features</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5l7-7M4 2.5h5.5V8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" /></svg></a></li>
+            <li class="bwf-fade"><a class="bwf-link" href="#compare"><span class="bwf-link-t">Compare</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5l7-7M4 2.5h5.5V8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" /></svg></a></li>
+            <li class="bwf-fade"><a class="bwf-link" href="#pricing"><span class="bwf-link-t">Pricing</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5l7-7M4 2.5h5.5V8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" /></svg></a></li>
+          </ul>
         </nav>
+        <nav class="bwf-col" aria-label="Company">
+          <p class="bwf-label">Company</p>
+          <ul class="bwf-links">
+            <li class="bwf-fade"><a class="bwf-link" href="mailto:bryansumait.contact@gmail.com"><span class="bwf-link-t">Contact</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5l7-7M4 2.5h5.5V8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" /></svg></a></li>
+            <li class="bwf-fade"><a class="bwf-link" href="/terms"><span class="bwf-link-t">Terms</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5l7-7M4 2.5h5.5V8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" /></svg></a></li>
+            <li class="bwf-fade"><a class="bwf-link" href="/privacy"><span class="bwf-link-t">Privacy</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5l7-7M4 2.5h5.5V8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" /></svg></a></li>
+            <li class="bwf-fade"><a class="bwf-link" href="/refunds"><span class="bwf-link-t">Refunds</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5l7-7M4 2.5h5.5V8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" /></svg></a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="bwf-word">
+        <p class="sr-only">AGS MASTER</p>
+        <div class="bwf-word-box">
+          <div class="bwf-word-in" aria-hidden="true"><span class="bwf-lw" style="--bwf-d: 260ms"><span class="bwf-l">A</span></span><span class="bwf-lw" style="--bwf-d: 335ms"><span class="bwf-l">G</span></span><span class="bwf-lw" style="--bwf-d: 410ms"><span class="bwf-l">S</span></span><span class="bwf-lw" style="--bwf-d: 485ms"><span class="bwf-l">&nbsp;</span></span><span class="bwf-lw" style="--bwf-d: 560ms"><span class="bwf-l">M</span></span><span class="bwf-lw" style="--bwf-d: 635ms"><span class="bwf-l">A</span></span><span class="bwf-lw" style="--bwf-d: 710ms"><span class="bwf-l">S</span></span><span class="bwf-lw" style="--bwf-d: 785ms"><span class="bwf-l">T</span></span><span class="bwf-lw" style="--bwf-d: 860ms"><span class="bwf-l">E</span></span><span class="bwf-lw" style="--bwf-d: 935ms"><span class="bwf-l">R</span></span></div>
+        </div>
+        <div class="bwf-foot" aria-hidden="true"></div>
       </div>
     </footer>
 
     <script src="/site.js"></script>
+    <script src="/constellation.js"></script>
   </body>
 </html>
