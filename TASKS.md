@@ -50,12 +50,18 @@ done list at the bottom with the date.
       demo account, no customer data); landing page ONLY, the app's design
       is not changed. 2026-12-03: built in landing/public (uncommitted, NOT
       deployed), private preview at
-      https://claude.ai/artifact/41jzthiLJ9Qv1PkbnMgjBe. Waiting on: Jamil
-      creating chavsing093+agsdemo@gmail.com by hand (sign-up has a CAPTCHA),
-      then Claude gives it Pro, fills it with data, takes the 3 screenshots
-      (rank tracking, AI visibility, Blog Generator) into
-      landing/public/shots/, and Jamil approves before deploying. Delete the
-      demo account afterwards (ask first).
+      https://claude.ai/artifact/41jzthiLJ9Qv1PkbnMgjBe (version 2 has the
+      real screenshots: Blog Generator, AI visibility, Domain overview, from
+      demo account chavsing093+agsdemo@gmail.com, sample site
+      kingarthurbaking.com). Waiting on: Jamil's approval, then commit,
+      deploy the landing site and check live. Then ask before deleting the
+      demo account (org KxyENk1XlpYr2YhMmmvD11y2l2j2GGww, given Pro by a
+      logged admin action "demo-landing-shots-...").
+- [ ] Rank checks leave many keywords with no position (King Arthur showed
+      "-" for "online baking classes", which it surely ranks for; the app
+      says "last check was incomplete"). Upstream OpenSEO reworked this on
+      2026-11-04/17 and 2026-12-01 (#1195 read each keyword three times,
+      #1326 and #1394 poisoned Google results). Decide whether to port it.
 - [ ] Paddle is ON HOLD: Bryan chose to stay on PayPal for now (2026-12-02).
       The app side is built and live but switched off (2026-11-27): it turns
       on once PADDLE_CLIENT_TOKEN and PADDLE_WEBHOOK_SECRET are set (plus
@@ -84,6 +90,10 @@ done list at the bottom with the date.
 
 ## Done
 
+- 2026-12-03: Rank tracking fixed on live. Every check had been failing
+  because DataForSEO started rejecting stop_crawl_on_match for Google. Fix
+  deployed (after a fresh build: the deploy alone uploads the old dist/) and
+  proven with a completed check on the demo project.
 - 2026-11-25: Google Search Console connection proven on live: the Pro test
   account connected Bryan's agsmaster.com property and real data showed (4
   impressions, average position 7.3). No "unverified app" warning, as
