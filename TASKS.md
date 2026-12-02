@@ -42,20 +42,18 @@ done list at the bottom with the date.
 
 ## Claude, waiting on a decision
 
-- [ ] Switch payments from PayPal to Paddle. The app side is built and live
-      but switched off (2026-11-27): it turns on once PADDLE_CLIENT_TOKEN and
-      PADDLE_WEBHOOK_SECRET are set (plus PADDLE_API_KEY for the billing
-      portal). Pro Yearly is now a yearly Paddle subscription. Bryan's
-      account verification, payouts, webhook and agsmaster.com are approved
-      (2026-11-28). Waiting on: app.agsmaster.com approval (resubmitted after
-      adding pricing, Terms, Privacy and Refund policy links to the app's
-      sign-in and billing pages and a /refunds page on agsmaster.com), then
-      the default payment link https://app.agsmaster.com/billing, and the
-      three keys. Then: deploy with the keys,
-      test with a 100%-off discount code (the landing page, Terms, Privacy
-      and Refund Policy already name Paddle since 2026-11-28), and update the AI assistant's fact sheet (it says
-      PayPal). Not handled automatically: Paddle refunds (downgrade by hand on
-      the admin page, as with PayPal).
+- [ ] Paddle is ON HOLD: Bryan chose to stay on PayPal for now (2026-12-02).
+      The app side is built and live but switched off (2026-11-27): it turns
+      on once PADDLE_CLIENT_TOKEN and PADDLE_WEBHOOK_SECRET are set (plus
+      PADDLE_API_KEY for the billing portal). In Paddle, Pro Yearly is a
+      yearly subscription; on PayPal it stays a one-time 12-month payment.
+      The landing page, Terms, Privacy and Refund Policy were put back to
+      PayPal wording on 2026-12-02. If Paddle is picked up again: Paddle
+      approval of app.agsmaster.com, the default payment link
+      https://app.agsmaster.com/billing, the three keys, then deploy, test
+      with a 100%-off code, re-apply the Paddle wording on the landing pages
+      (revert the 2026-12-02 reverts), and update the AI assistant's fact
+      sheet. Paddle refunds would need a manual downgrade on the admin page.
 
 ## Later, if the client wants company customers
 
