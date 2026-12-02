@@ -334,6 +334,121 @@ summary:focus-visible {
   transform: rotate(-45deg);
 }
 
+/* Comparison table. Scrolls inside its box on phones so the page itself
+   never scrolls sideways. */
+.table-wrap {
+  max-width: 60rem;
+  margin: 0 auto 1rem;
+  overflow-x: auto;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) * 1.5);
+}
+
+.compare {
+  width: 100%;
+  min-width: 40rem;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.compare th,
+.compare td {
+  padding: 0.85rem 1rem;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--border);
+}
+
+.compare thead th {
+  font-size: 1rem;
+}
+
+.compare tbody th {
+  font-weight: 500;
+  width: 30%;
+}
+
+.compare td {
+  color: var(--muted-foreground);
+}
+
+.compare tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+.compare .compare-us {
+  color: var(--foreground);
+  font-weight: 600;
+  background: color-mix(in oklch, var(--primary) 8%, transparent);
+}
+
+.compare thead .compare-us {
+  color: var(--primary);
+}
+
+.compare-total th,
+.compare-total td {
+  font-weight: 600;
+  color: var(--foreground);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* For you / not for you */
+.fit-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  max-width: 60rem;
+  margin: 0 auto;
+}
+
+.fit {
+  padding: 1.5rem;
+}
+
+.fit ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.fit li {
+  position: relative;
+  padding: 0.45rem 0 0.45rem 1.75rem;
+  color: var(--muted-foreground);
+  font-size: 0.95rem;
+}
+
+.fit li::before {
+  position: absolute;
+  left: 0.15rem;
+  top: 0.4rem;
+  font-weight: 700;
+}
+
+.fit-yes {
+  border-top: 3px solid var(--primary);
+}
+
+.fit-yes li::before {
+  content: "\2713";
+  color: var(--primary);
+}
+
+.fit-no li::before {
+  content: "\2715";
+  color: var(--muted-foreground);
+}
+
 /* FAQ */
 details {
   border-bottom: 1px solid var(--border);
@@ -409,8 +524,67 @@ details p {
     padding: 3rem 0;
   }
 
-  .pricing-grid {
+  .pricing-grid,
+  .fit-grid {
     grid-template-columns: 1fr;
+  }
+
+  /* Each comparison row becomes a block with labelled answers, so no
+     column hides off-screen. */
+  .compare {
+    min-width: 0;
+  }
+
+  .compare thead {
+    display: none;
+  }
+
+  .compare tr,
+  .compare th,
+  .compare td {
+    display: block;
+    width: auto;
+  }
+
+  .compare tbody th {
+    width: auto;
+    border-bottom: 0;
+    padding-bottom: 0.35rem;
+    font-weight: 600;
+  }
+
+  .compare td {
+    display: grid;
+    grid-template-columns: 7.5rem 1fr;
+    gap: 0.75rem;
+    padding: 0.35rem 1rem;
+    border-bottom: 0;
+  }
+
+  .compare td::before {
+    content: attr(data-label);
+    font-weight: 600;
+    color: var(--foreground);
+  }
+
+  .compare .compare-us {
+    background: none;
+  }
+
+  .compare .compare-us::before {
+    color: var(--primary);
+  }
+
+  .compare td:last-child {
+    padding-bottom: 0.9rem;
+  }
+
+  .compare tr {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .compare tr:last-child {
+    border-bottom: 0;
   }
 }
 
