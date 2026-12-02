@@ -42,21 +42,12 @@ done list at the bottom with the date.
 
 ## Claude, waiting on a decision
 
-- [ ] Landing page redesign in the style of the inspiration video
-      (inspiration/, kept out of git): dark violet gradient hero with an
-      isometric illustration, two-tone headlines, line-art feature cards,
-      floating app screenshots, no "trusted by" logos. Decided 2026-12-03:
-      keep the violet colour; use real app screenshots (cropped, from a
-      demo account, no customer data); landing page ONLY, the app's design
-      is not changed. 2026-12-03: built in landing/public (uncommitted, NOT
-      deployed), private preview at
-      https://claude.ai/artifact/41jzthiLJ9Qv1PkbnMgjBe (version 2 has the
-      real screenshots: Blog Generator, AI visibility, Domain overview, from
-      demo account chavsing093+agsdemo@gmail.com, sample site
-      kingarthurbaking.com). Waiting on: Jamil's approval, then commit,
-      deploy the landing site and check live. Then ask before deleting the
-      demo account (org KxyENk1XlpYr2YhMmmvD11y2l2j2GGww, given Pro by a
-      logged admin action "demo-landing-shots-...").
+- [ ] Delete the landing-screenshot demo account when Jamil says so:
+      chavsing093+agsdemo@gmail.com (org KxyENk1XlpYr2YhMmmvD11y2l2j2GGww,
+      projects for kingarthurbaking.com and bluebottlecoffee.com, Pro given by
+      admin action "demo-landing-shots-..."). The landing screenshots are
+      saved files, so deleting it does not affect the site. Keep it if fresh
+      screenshots may be needed.
 - [ ] Rank checks leave many keywords with no position (King Arthur showed
       "-" for "online baking classes", which it surely ranks for; the app
       says "last check was incomplete"). Upstream OpenSEO reworked this on
@@ -90,6 +81,12 @@ done list at the bottom with the date.
 
 ## Done
 
+- 2026-12-03: agsmaster.com redesigned and live (approved by Jamil): dark
+  violet hero with a typed headline and isometric illustration, two-tone
+  headings, line-art Blog Generator steps, real app screenshots in light
+  and dark, beam wordmark footer, and a page-wide constellation grid that
+  scrolls with the page and stays quiet behind text. Landing page only; the
+  app is unchanged. Inspiration video kept in inspiration/, out of git.
 - 2026-12-03: Rank tracking fixed on live. Every check had been failing
   because DataForSEO started rejecting stop_crawl_on_match for Google. Fix
   deployed (after a fresh build: the deploy alone uploads the old dist/) and
