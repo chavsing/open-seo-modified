@@ -48,8 +48,14 @@ done list at the bottom with the date.
       floating app screenshots, no "trusted by" logos. Decided 2026-12-03:
       keep the violet colour; use real app screenshots (cropped, from a
       demo account, no customer data); landing page ONLY, the app's design
-      is not changed. Waiting on: Jamil's go to start. Show a preview
-      before publishing.
+      is not changed. 2026-12-03: built in landing/public (uncommitted, NOT
+      deployed), private preview at
+      https://claude.ai/artifact/41jzthiLJ9Qv1PkbnMgjBe. Waiting on: Jamil
+      creating chavsing093+agsdemo@gmail.com by hand (sign-up has a CAPTCHA),
+      then Claude gives it Pro, fills it with data, takes the 3 screenshots
+      (rank tracking, AI visibility, Blog Generator) into
+      landing/public/shots/, and Jamil approves before deploying. Delete the
+      demo account afterwards (ask first).
 - [ ] Paddle is ON HOLD: Bryan chose to stay on PayPal for now (2026-12-02).
       The app side is built and live but switched off (2026-11-27): it turns
       on once PADDLE_CLIENT_TOKEN and PADDLE_WEBHOOK_SECRET are set (plus
